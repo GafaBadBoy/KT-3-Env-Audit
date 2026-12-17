@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Консоль конфигурации</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <aside class="editor">
+    <h1>Консоль конфигурации</h1>
+    <button id="sample">Вставить тестовый .env</button>
+    <label for="source">Параметры .env</label>
+    <textarea id="source" spellcheck="false"></textarea>
+    <button id="inspect">Проверить конфиг</button>
+    <button id="build">Сформировать .env.example</button>
+  </aside>
+  <main>
+    <section class="report">
+      <h2>Диагностика</h2>
+      <dl id="stats">
+        <div><dt>Строк с настройками</dt><dd data-count="total">0</dd></div>
+        <div><dt>Валидных</dt><dd data-count="valid">0</dd></div>
+        <div><dt>С ошибками</dt><dd data-count="bad">0</dd></div>
+        <div><dt>Синтаксис</dt><dd data-count="syntax">0</dd></div>
+      </dl>
+      <label for="errors">Показать</label>
+      <select id="errors"><option value="all">Все</option><option value="bad">Только ошибки</option></select>
+      <div class="table-wrap">
+        <table><thead><tr><th>№ строки</th><th>Ключ</th><th>Значение</th><th>Статус</th></tr></thead><tbody id="results"></tbody></table>
+      </div>
+    </section>
+    <section id="export" hidden>
+      <h2>Обезличенный шаблон</h2>
+      <pre id="result-text"></pre>
+      <div class="commands"><button id="copy">Копировать</button><button id="download">Скачать .env.example</button></div>
+      <p id="message" aria-live="polite"></p>
+    </section>
+  </main>
+</body>
+</html>
